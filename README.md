@@ -1,2 +1,2 @@
 # portfolio-eval-claude
-claude codeを使ったポートフォリオサイトのテンプレート
+claude code(3.5 Sonnet)を使ったポートフォリオサイトのテンプレート
