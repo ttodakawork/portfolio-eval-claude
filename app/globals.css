@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design Token Layer – Single Source of Truth (Tailwind v4)
+   All colours, spacing, radii, durations live here.
+   No magic numbers elsewhere in the codebase.
+   ============================================================ */
+@theme inline {
+  /* ---------- Background Scale ---------- */
+  --color-bg-base: #020617; /* deepest background */
+  --color-bg-surface: #0f172a; /* card / panel background */
+  --color-bg-elevated: #1e293b; /* hover / active state */
+  --color-bg-overlay: #0f172acc; /* glass overlay */
+
+  /* ---------- Border ---------- */
+  --color-border-subtle: #1e293b;
+  --color-border: #334155;
+  --color-border-bright: #475569;
+
+  /* ---------- Brand Palette ---------- */
+  --color-primary: #22d3ee; /* cyan-400 */
+  --color-primary-dim: #0891b2; /* cyan-600 */
+  --color-secondary: #a78bfa; /* violet-400 */
+  --color-secondary-dim: #7c3aed; /* violet-600 */
+  --color-accent: #34d399; /* emerald-400 */
+  --color-warning: #fbbf24; /* amber-400 */
+  --color-danger: #f87171; /* red-400 */
+
+  /* ---------- Text ---------- */
+  --color-text: #f1f5f9; /* slate-100 */
+  --color-text-muted: #94a3b8; /* slate-400 */
+  --color-text-subtle: #475569; /* slate-600 */
+  --color-text-invert: #020617;
+
+  /* ---------- Glow / Shadow ---------- */
+  --color-glow-primary: #22d3ee40;
+  --color-glow-secondary: #a78bfa40;
+  --color-glow-accent: #34d39940;
+
+  /* ---------- Typography ---------- */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Code", monospace;
+
+  /* ---------- Spacing (semantic scale) ---------- */
+  --spacing-section-y: 5rem;
+  --spacing-container-x: 1.5rem;
+  --spacing-card: 1.5rem;
+  --spacing-gap-sm: 0.5rem;
+  --spacing-gap: 1rem;
+  --spacing-gap-lg: 1.5rem;
+  --spacing-gap-xl: 2rem;
+
+  /* ---------- Border Radius ---------- */
+  --radius-card: 0.75rem;
+  --radius-badge: 0.375rem;
+  --radius-pill: 9999px;
+
+  /* ---------- Animation Durations ---------- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --duration-slower: 700ms;
+
+  /* ---------- Z-index Scale ---------- */
+  --z-below: -1;
+  --z-base: 0;
+  --z-raised: 10;
+  --z-overlay: 40;
+  --z-header: 50;
+  --z-modal: 60;
+}
+
+/* ============================================================
+   Base Styles
+   ============================================================ */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg-base);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-badge);
+  }
+
+  ::selection {
+    background-color: var(--color-glow-primary);
+    color: var(--color-primary);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-surface);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-pill);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-border-bright);
+  }
+}
+
+/* ============================================================
+   Utility Extensions
+   ============================================================ */
+@layer utilities {
+  .text-gradient-primary {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass {
+    background: var(--color-bg-overlay);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px var(--color-glow-primary);
+  }
+
+  .glow-secondary {
+    box-shadow: 0 0 20px var(--color-glow-secondary);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px var(--color-glow-accent);
+  }
+
+  .grid-dots {
+    background-image: radial-gradient(var(--color-border-subtle) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .border-gradient-primary {
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    background-image:
+      linear-gradient(var(--color-bg-surface), var(--color-bg-surface)),
+      linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    background-origin: border-box;
+  }
+
+  .container-page {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-container-x);
+  }
+}
+
+/* ============================================================
+   Prose (Markdown rendered content)
+   ============================================================ */
+@layer components {
+  .prose-portfolio {
+    color: var(--color-text-muted);
+    line-height: 1.8;
+    max-width: none;
+  }
+
+  .prose-portfolio h1,
+  .prose-portfolio h2,
+  .prose-portfolio h3,
+  .prose-portfolio h4 {
+    color: var(--color-text);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 2em;
+    margin-bottom: 0.75em;
+  }
+
+  .prose-portfolio h1 {
+    font-size: 1.875rem;
+    text-shadow: 0 0 32px var(--color-glow-primary);
+  }
+
+  .prose-portfolio h2 {
+    font-size: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .prose-portfolio h3 {
+    font-size: 1.125rem;
+    color: var(--color-primary);
+  }
+
+  .prose-portfolio p {
+    margin-bottom: 1em;
+  }
+
+  .prose-portfolio ul,
+  .prose-portfolio ol {
+    margin-bottom: 1em;
+    padding-left: 1.5em;
+  }
+
+  .prose-portfolio li {
+    margin-bottom: 0.25em;
+  }
+
+  .prose-portfolio li::marker {
+    color: var(--color-primary);
+  }
+
+  .prose-portfolio strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .prose-portfolio em {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .prose-portfolio code {
+    background: var(--color-bg-elevated);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 0.125em 0.375em;
+    border-radius: var(--radius-badge);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .prose-portfolio pre {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    padding: 1rem;
+    overflow-x: auto;
+    margin-bottom: 1em;
+  }
+
+  .prose-portfolio pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+
+  .prose-portfolio a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--color-glow-primary);
+    transition: color var(--duration-fast) ease;
+  }
+
+  .prose-portfolio a:hover {
+    color: var(--color-primary-dim);
+  }
+
+  .prose-portfolio hr {
+    border: none;
+    border-top: 1px solid var(--color-border-subtle);
+    margin: 2em 0;
+  }
+
+  .prose-portfolio blockquote {
+    border-left: 3px solid var(--color-primary);
+    padding-left: 1rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+    margin: 1em 0;
+  }
+}

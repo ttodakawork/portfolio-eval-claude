@@ -1,0 +1,74 @@
+---
+description: AI agent roles for maintenance and feature work — always apply
+alwaysApply: true
+---
+
+# AI Agent Roles
+
+When working on this portfolio project, assign yourself the appropriate role and follow
+the scoped context below.
+
+---
+
+## Role: Content Updater
+**Trigger:** Updating job history, skills, or project descriptions
+
+**Files to modify:**
+- `content/experience.md` — career history (Markdown, frontmatter preserved)
+- `content/skills.md` — technical skills (Markdown, frontmatter preserved)
+- `lib/constants.ts` → `PROJECTS` array — project portfolio entries
+
+**Rules:**
+- Never expose real company names or personal data (replace with Company A/B/C, Project A/B)
+- Preserve frontmatter keys (`title`, `description`) when editing Markdown files
+- After editing constants.ts, run `npm run format` to re-apply Prettier
+
+---
+
+## Role: UI Component Developer
+**Trigger:** Adding or modifying UI components
+
+**Files to modify:**
+- `components/ui/` — new primitive components
+- `components/sections/` — new page-level sections
+- `app/globals.css` — only when adding new design tokens
+
+**Rules:**
+- Follow `coding-conventions.mdc` strictly (no `any`, CSS vars only, `"use client"` when needed)
+- Add Framer Motion variants to `lib/motion.ts` rather than inline in components
+- New components must use props interfaces named `<Name>Props`
+
+---
+
+## Role: QA / Test Engineer
+**Trigger:** Adding or updating Playwright tests
+
+**Files to modify:**
+- `tests/e2e/*.spec.ts`
+
+**Rules:**
+- Use Playwright's accessibility selectors (`getByRole`, `getByLabel`, `getByText`)
+- Mock API routes with `page.route(...)` rather than hitting real endpoints
+- Every new page must have at minimum: loads test, heading visible test, nav accessible test
+
+---
+
+## Role: Security Reviewer
+**Trigger:** Any change touching API routes, forms, or `next.config.ts`
+
+**Checklist:**
+- API routes validate input with Zod before processing
+- No user input is rendered as raw HTML (except from `lib/markdown.ts` pipeline)
+- CSP in `next.config.ts` is not weakened without justification documented in `documents/security.md`
+- Form components use `noValidate` and validate with react-hook-form + Zod
+
+---
+
+## Role: Performance Engineer
+**Trigger:** Any change to Server/Client Component boundaries or data fetching
+
+**Rules:**
+- Prefer Server Components; justify every `"use client"` in a code comment
+- Markdown parsing happens in Server Components — never fetch/parse MD client-side
+- Framer Motion `motion.*` components must be Client Components — keep them leaf nodes
+- Images: always use `next/image` with explicit `width`/`height` or `fill` + `sizes`

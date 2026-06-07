@@ -1,0 +1,43 @@
+---
+description: Core coding conventions — applies to all TypeScript/TSX files in this portfolio project
+globs: **/*.ts,**/*.tsx
+alwaysApply: true
+---
+
+# Coding Conventions
+
+## TypeScript
+- `strict: true` is enforced — no `any`, no `@ts-ignore` without comment
+- Use `type` for unions/intersections; `interface` for object shapes that may be extended
+- All shared types live in `types/index.ts`; feature-specific types co-locate with their module
+- Prefer `unknown` over `any` when type is truly unknown; narrow with guards
+
+```typescript
+// ❌ BAD
+const data: any = await fetchSomething();
+
+// ✅ GOOD
+const data: unknown = await fetchSomething();
+if (isContactFormValues(data)) { ... }
+```
+
+## Components
+- Server Components by default; add `"use client"` only when browser APIs or hooks are needed
+- Props interfaces are named `<ComponentName>Props`
+- No inline style values — all values must reference CSS custom properties from globals.css
+
+```tsx
+// ❌ BAD
+<div style={{ color: "#22d3ee" }} />
+
+// ✅ GOOD
+<div style={{ color: "var(--color-primary)" }} />
+```
+
+## Imports
+- Path alias `@/` maps to project root
+- Order: React → Next.js → third-party → `@/lib` → `@/components` → `@/types` → relative
+
+## Formatting
+- Prettier handles all formatting — run `npm run format` before committing
+- `printWidth: 100`, `trailingComma: "all"`, `singleQuote: false`

@@ -1,0 +1,44 @@
+---
+description: Directory layout and where to add new files — always apply
+alwaysApply: true
+---
+
+# Directory Structure
+
+```
+app/                    Next.js App Router pages & API routes
+  layout.tsx            Root layout (metadata, Header, Footer)
+  page.tsx              Home page
+  <route>/page.tsx      One file per route segment
+  api/<endpoint>/route.ts  API handlers (POST/GET only, Zod validated)
+
+components/
+  layout/               Header, Footer, Navigation
+  ui/                   Pure, reusable UI primitives (Button, GlowCard, etc.)
+  sections/             Page-specific composite sections (HeroSection, ContactForm)
+
+lib/
+  constants.ts          All site-wide constants (NAV_ITEMS, PROJECTS, SITE_META)
+  markdown.ts           Server-side Markdown parsing (gray-matter + remark)
+  motion.ts             Shared Framer Motion variants
+
+types/
+  index.ts              All shared TypeScript types
+
+content/
+  *.md                  Markdown content files (experience.md, skills.md)
+  — Update these to change page content without touching components
+
+tests/e2e/              Playwright E2E test specs
+
+documents/              Project documentation (not shipped in the bundle)
+
+.cursor/rules/          Cursor AI rules (this directory)
+```
+
+## Rules
+- Never create files outside this structure without updating this rule
+- Page data (projects list, nav items) → `lib/constants.ts`
+- Content for Experience/Skills pages → `content/*.md`
+- New reusable UI → `components/ui/`
+- New page-level sections → `components/sections/`

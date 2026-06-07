@@ -1,0 +1,35 @@
+---
+description: Styling rules — Tailwind v4 CSS custom properties, no magic numbers
+globs: **/*.tsx,**/*.css
+alwaysApply: false
+---
+
+# Styling Rules
+
+## Single Source of Truth
+All design tokens are defined in `app/globals.css` inside `@theme inline { }`.
+**Never** hardcode colour hex values, pixel sizes, or z-index numbers in component files.
+
+## Using Design Tokens
+
+```tsx
+// ❌ BAD — magic numbers
+<div style={{ color: "#22d3ee", padding: "24px", zIndex: 50 }} />
+
+// ✅ GOOD — CSS custom properties from globals.css
+<div style={{ color: "var(--color-primary)", padding: "var(--spacing-card)", zIndex: "var(--z-header)" }} />
+```
+
+## Tailwind Utilities vs Custom Properties
+- Use Tailwind utility classes for layout, flex/grid, responsive breakpoints
+- Use `style={{ ... }}` with `var(--token)` for brand colours, semantic spacing, and z-index
+- Custom utility classes (`glass`, `text-gradient-primary`, etc.) are in `globals.css @layer utilities`
+
+## Adding New Tokens
+When a new colour, spacing value, or animation duration is needed:
+1. Add it to `app/globals.css` inside `@theme inline { }`
+2. Give it a semantic name (e.g. `--color-warning`, not `--color-amber-400`)
+3. Use it via `var(--token-name)` in components
+
+## Dark Theme
+The portfolio is dark-only. Do not introduce `@media (prefers-color-scheme: light)` overrides without updating all token usages.
